@@ -18,9 +18,9 @@ namespace Taxiturne.View
     /// <summary>
     /// Logique d'interaction pour ConnectView.xaml
     /// </summary>
-    public partial class ConnectView : UserControl
+    public partial class ConnectionView : UserControl
     {
-        public ConnectView()
+        public ConnectionView()
         {
             InitializeComponent();
         }

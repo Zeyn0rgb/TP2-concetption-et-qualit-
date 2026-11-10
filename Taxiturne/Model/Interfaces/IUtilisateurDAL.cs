@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Taxiturne.Model.Interfaces
 {
-    public interface IUserDAL
+    public interface IUtilisateurDAL
     {
-        User? FindByUsernameAndPassword(string username, string password);
+        Utilisateur? TrouverParNomUtilisateurEtMotDePasse(string utilisateur, string motDePasse);
     }
 }

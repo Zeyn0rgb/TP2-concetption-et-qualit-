@@ -1,11 +1,6 @@
-﻿using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Input;
-using Taxiturne.Model;
-using Taxiturne.Model.Interfaces;
+﻿using System.Windows.Input;
 using Taxiturne.Utils;
 using Taxiturne.Utils.Commands;
-using Taxiturne.Utils.Services;
 using Taxiturne.Utils.Services.Interfaces;
 
 namespace Taxiturne.ViewModel
@@ -13,16 +8,16 @@ namespace Taxiturne.ViewModel
     public class MainViewModel : BaseViewModel
     {
         private readonly INavigationService _navigationService;
-        private readonly IUserSessionService _userSessionService;
+        private readonly ISessionUtilisateurService _sessionUtilisateurService;
 
         public INavigationService NavigationService
         {
             get => _navigationService;
         }
 
-        public IUserSessionService UserSessionService
+        public ISessionUtilisateurService SessionUtilisateurService
         {
-            get => _userSessionService;
+            get => _sessionUtilisateurService;
         }
 
         public ICommand NavigateToConnectUserViewCommand { get; set; }
@@ -32,19 +27,18 @@ namespace Taxiturne.ViewModel
 
         private void Disconnect()
         {
-            _userSessionService.ConnectedUser = null;
-            OnPropertyChanged(nameof(UserSessionService.IsUserConnected));
-            _navigationService.NavigateTo<ConnectUserViewModel>();
+            _sessionUtilisateurService.UtilisateurConnecte = null;
+            _navigationService.NavigateTo<ConnexionViewModel>();
         }
 
-        public MainViewModel(INavigationService navigationService, IUserSessionService userSessionService)
+        public MainViewModel(INavigationService navigationService, ISessionUtilisateurService sessionUtilisateurService)
         {
             _navigationService = navigationService;
-            _userSessionService = userSessionService;
+            _sessionUtilisateurService = sessionUtilisateurService;
 
-            NavigateToConnectUserViewCommand = new RelayCommand(() => NavigationService.NavigateTo<ConnectUserViewModel>());
+            NavigateToConnectUserViewCommand = new RelayCommand(() => NavigationService.NavigateTo<ConnexionViewModel>());
             NavigateToHomeViewCommand = new RelayCommand(() => NavigationService.NavigateTo<HomeViewModel>());
-            DisconnectCommand = new RelayCommand(Disconnect, () => UserSessionService.IsUserConnected);
+            DisconnectCommand = new RelayCommand(Disconnect, () => SessionUtilisateurService.EstUtilisateurConnecte);
 
             NavigationService.NavigateTo<HomeViewModel>();
         }

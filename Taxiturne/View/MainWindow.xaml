@@ -21,12 +21,12 @@
                     Margin="10"
                     Height="25"
                     Command="{Binding DisconnectCommand}"
-                    Visibility="{Binding UserSessionService.IsUserConnected, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    Visibility="{Binding SessionUtilisateurService.EstUtilisateurConnecte, Converter={StaticResource BoolToVisibilityConverter}}"/>
             <Button Content="Se connecter"
                     Margin="10"
                     Height="25"
                     Command="{Binding NavigateToConnectUserViewCommand}"
-                    Visibility="{Binding UserSessionService.IsUserDisconnected, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    Visibility="{Binding SessionUtilisateurService.EstUtilisateurDeconnecte, Converter={StaticResource BoolToVisibilityConverter}}"/>
         </StackPanel>
         <ContentControl Grid.Column="1" Content="{Binding NavigationService.CurrentView}"></ContentControl>
     </Grid>

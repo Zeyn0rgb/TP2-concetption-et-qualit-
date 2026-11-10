@@ -8,12 +8,12 @@ namespace Taxiturne.Utils
 {
     public static class StringExtension
     {
-        public static bool Empty(this string value)
+        public static bool EstVide(this string value)
         {
             return string.IsNullOrWhiteSpace(value);
         }
 
-        public static bool NotEmpty(this string value)
+        public static bool NEstPasVide(this string value)
         {
             return !string.IsNullOrWhiteSpace(value);
         }

@@ -11,8 +11,8 @@
             <DataTemplate DataType="{x:Type viewModel:HomeViewModel}">
                 <view:HomeView/>
             </DataTemplate>
-            <DataTemplate DataType="{x:Type viewModel:ConnectUserViewModel}">
-                <view:ConnectView/>
+            <DataTemplate DataType="{x:Type viewModel:ConnexionViewModel}">
+                <view:ConnectionView/>
             </DataTemplate>
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         </ResourceDictionary>

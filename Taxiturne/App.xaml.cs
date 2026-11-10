@@ -31,13 +31,13 @@ namespace Taxiturne
 
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<HomeViewModel>();
-            services.AddSingleton<ConnectUserViewModel>();
+            services.AddTransient<ConnexionViewModel>(); //transient vide Username et Password
 
-            services.AddSingleton<IUserDAL, UserDAL>();
+            services.AddSingleton<IUtilisateurDAL, UtilisateurDAL>();
             services.AddSingleton<ICourseDAL, CourseDAL>();
             services.AddSingleton<IChauffeurDAL, ChauffeurDAL>();
             services.AddSingleton<INavigationService, NavigationService>();
-            services.AddSingleton<IUserSessionService, Service>();
+            services.AddSingleton<ISessionUtilisateurService, SessionUtilisateurService>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<Func<Type, BaseViewModel>>(serviceProvider =>
             {

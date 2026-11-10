@@ -21,5 +21,11 @@ namespace Taxiturne.Model.DAL
                 .OrderBy(chauffeur => chauffeur.Nom)
                 .ToList();
         }
+
+        public void MettreAJour(Chauffeur chauffeur)
+        {
+            _contexte.Chauffeurs.Update(chauffeur);
+            _contexte.SaveChanges();
+        }
     }
 }

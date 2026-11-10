@@ -18,7 +18,7 @@ public class ApplicationDbContext : DbContext
         optionsBuilder.UseSqlite(connectionString);
     }
 
-    public DbSet<User> Users { get; set; }
+    public DbSet<Utilisateur> Users { get; set; }
     public DbSet<CategorieVehicule> Categories { get; set; }
     public DbSet<Vehicule> Vehicules { get; set; }
     public DbSet<Chauffeur> Chauffeurs { get; set; }
@@ -30,8 +30,8 @@ public class ApplicationDbContext : DbContext
         if (!Users.Any())
         {
             Users.AddRange(
-                new User { Prenom = "Hélène", Nom = "Sarrazin", Username = "hsarrazin", Password = "password123", Role = "Administrateur" },
-                new User { Prenom = "Marc", Nom = "Tremblay", Username = "mtremblay", Password = "password123", Role = "Repartiteur" }
+                new Utilisateur { Prenom = "Hélène", Nom = "Sarrazin", NomUtilisateur = "hsarrazin", MotDePasse = "password123", Role = "Administrateur" },
+                new Utilisateur { Prenom = "Marc", Nom = "Tremblay", NomUtilisateur = "mtremblay", MotDePasse = "password123", Role = "Repartiteur" }
             );
             SaveChanges();
         }

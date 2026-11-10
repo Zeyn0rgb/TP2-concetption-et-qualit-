@@ -14,13 +14,13 @@ namespace Taxiturne.ViewModel
 {
     public class HomeViewModel : BaseViewModel
     {
-        private readonly IUserDAL _userDAL;
+        private readonly IUtilisateurDAL _userDAL;
         private readonly INavigationService _navigationService;
-        private readonly IUserSessionService _userSessionService;
+        private readonly ISessionUtilisateurService _userSessionService;
 
-        public User? ConnectedUser
+        public Utilisateur? ConnectedUser
         {
-            get => _userSessionService.ConnectedUser;
+            get => _userSessionService.UtilisateurConnecte;
         }
 
         public string WelcomeMessage
@@ -28,7 +28,7 @@ namespace Taxiturne.ViewModel
             get => ConnectedUser == null ? "Bienvenue chère personne inconnue!" : $"Bienvenue {ConnectedUser.Prenom} ({ConnectedUser.Role})!";
         }
 
-        public HomeViewModel(IUserDAL userDAL, INavigationService navigationService, IUserSessionService userSessionService)
+        public HomeViewModel(IUtilisateurDAL userDAL, INavigationService navigationService, ISessionUtilisateurService userSessionService)
         {
             _userDAL = userDAL;
             _navigationService = navigationService;
@@ -42,14 +42,14 @@ namespace Taxiturne.ViewModel
         // Méthode pour gérer la déconnexion de l'utilisateur
         private void Logout()
         {
-            _userSessionService.ConnectedUser = null;
-            _navigationService.NavigateTo<ConnectUserViewModel>();
+            _userSessionService.UtilisateurConnecte = null;
+            _navigationService.NavigateTo<ConnexionViewModel>();
         }
 
         // Vérifie si la commande de déconnexion peut être exécutée
         private bool CanLogout()
         {
-            return _userSessionService.IsUserConnected;
+            return _userSessionService.EstUtilisateurConnecte;
         }
     }
 }

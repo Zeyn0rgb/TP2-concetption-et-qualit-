@@ -39,6 +39,7 @@ namespace Taxiturne.Utils
         protected void OnErrorsChanged(string propertyName)
         {
             ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(propertyName));
+            OnPropertyChanged(nameof(ErrorMessages));
         }
 
         protected void AddError(string propertyName, string error)

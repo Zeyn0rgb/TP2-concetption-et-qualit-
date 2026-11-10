@@ -1,26 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Input;
-using Taxiturne.Model;
-using Taxiturne.Model.DAL;
+﻿using System.Windows.Input;
 using Taxiturne.Model.Interfaces;
 using Taxiturne.Utils;
 using Taxiturne.Utils.Commands;
 using Taxiturne.Utils.Services.Interfaces;
-using Taxiturne.Utils.Services;
 
 namespace Taxiturne.ViewModel
 {
-    class ConnectUserViewModel : BaseViewModel
+    public class ConnectUserViewModel : BaseViewModel
     {
-        private readonly IUserDAL _userDAL;
-        private INavigationService _navigationService;
-        private IUserSessionService _userSessionService;
+        private const string CredentialsErrorKey = "Credentials";
+        private const int MinimumUsernameLength = 2;
 
-        private string _username;
+        private readonly IUserDAL _userDAL;
+        private readonly INavigationService _navigationService;
+        private readonly IUserSessionService _userSessionService;
+
+        private string _username = string.Empty;
+        private string _password = string.Empty;
+
         public string Username
         {
             get => _username;
@@ -30,12 +27,11 @@ namespace Taxiturne.ViewModel
                 {
                     _username = value;
                     OnPropertyChanged(nameof(Username));
-                    ValidateProperty(nameof(Username), value);
+                    ValidateUsername();
                 }
             }
         }
 
-        private string _password;
         public string Password
         {
             get => _password;
@@ -45,12 +41,11 @@ namespace Taxiturne.ViewModel
                 {
                     _password = value;
                     OnPropertyChanged(nameof(Password));
-                    ValidateProperty(nameof(Password), value);
+                    ValidatePassword();
                 }
             }
         }
 
-        // Constructeur pour initialiser les services et la commande de connexion
         public ConnectUserViewModel(IUserDAL userDAL, INavigationService navigationService, IUserSessionService userSessionService)
         {
             _userDAL = userDAL;
@@ -59,9 +54,8 @@ namespace Taxiturne.ViewModel
             ConnectCommand = new RelayCommand(Connect, CanConnect);
         }
 
-        public ICommand ConnectCommand { get; set; }
+        public ICommand ConnectCommand { get; }
 
-        // Méthode pour gérer la connexion de l'utilisateur
         private void Connect()
         {
             User? user = _userDAL.FindByUsernameAndPassword(Username, Password);
@@ -72,42 +66,41 @@ namespace Taxiturne.ViewModel
             }
             else
             {
-                AddError(nameof(Password), "Utilisateur ou mot de passe invalide.");
-                OnPropertyChanged(nameof(ErrorMessages));
+                AddError(CredentialsErrorKey, "Utilisateur ou mot de passe invalide.");
             }
         }
 
-        // Vérifie si la commande de connexion peut être exécutée
         private bool CanConnect()
         {
             bool allRequiredFieldsAreEntered = Username.NotEmpty() && Password.NotEmpty();
             return !HasErrors && allRequiredFieldsAreEntered;
         }
 
-        // Valide les propriétés Username et Password
-        private void ValidateProperty(string propertyName, string value)
+        private void ValidateUsername()
         {
-            ClearErrors(propertyName);
-            switch (propertyName)
+            ClearErrors(CredentialsErrorKey);
+            ClearErrors(nameof(Username));
+
+            if (Username.Empty())
             {
-                case nameof(Username):
-                    if (value.Empty())
-                    {
-                        AddError(propertyName, "Le nom d'utilisateur est requis.");
-                    }
-                    else if (value.Length < 2)
-                    {
-                        AddError(propertyName, "Le nom d'utilisateur doit contenir au moins 2 caractères.");
-                    }
-                    break;
-                case nameof(Password):
-                    if (value.Empty())
-                    {
-                        AddError(propertyName, "Le mot de passe est requis.");
-                    }
-                    break;
+                AddError(nameof(Username), "Le nom d'utilisateur est requis.");
             }
-            OnPropertyChanged(nameof(ErrorMessages));
+            else if (Username.Length < MinimumUsernameLength)
+            {
+                AddError(nameof(Username),
+                    $"Le nom d'utilisateur doit contenir au moins {MinimumUsernameLength} caractères.");
+            }
+        }
+
+        private void ValidatePassword()
+        {
+            ClearErrors(CredentialsErrorKey);
+            ClearErrors(nameof(Password));
+
+            if (Password.Empty())
+            {
+                AddError(nameof(Password), "Le mot de passe est requis.");
+            }
         }
     }
 }

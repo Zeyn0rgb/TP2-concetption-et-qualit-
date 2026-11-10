@@ -1,6 +1,8 @@
 # TP2_14E_A26
 Taxiturne
 
+## Membres de l'équipe
+Arthur Buyens et Marco Alessandro Lampre
 ## Prérequis
 - SDK .NET 9 (voir `global.json`)
 - Visual Studio 2022/2026 (17.12 ou plus récent)

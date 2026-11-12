@@ -5,7 +5,7 @@ namespace Taxiturne.Utils.Services.Interfaces
 {
     public interface ISessionUtilisateurService : INotifyPropertyChanged
     {
-        Utilisateur UtilisateurConnecte { get; set; }
+        Utilisateur? UtilisateurConnecte { get; set; }
 
         bool EstUtilisateurConnecte { get; }
     }

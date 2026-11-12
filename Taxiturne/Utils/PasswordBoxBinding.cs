@@ -5,45 +5,53 @@ namespace Taxiturne.Utils
 {
     public static class PasswordBoxBinding
     {
-        public static readonly DependencyProperty BoundPasswordProperty =
+        public static readonly DependencyProperty MotDePasseLieProperty =
             DependencyProperty.RegisterAttached(
-                "BoundPassword",
+                "MotDePasseLie",
                 typeof(string),
                 typeof(PasswordBoxBinding),
                 new FrameworkPropertyMetadata(
                     null,
                     FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                    OnBoundPasswordChanged));
+                    OnMotDePasseLieChanged));
 
-        public static string GetBoundPassword(DependencyObject target)
+        public static string GetMotDePasseLie(DependencyObject cible)
         {
-            return (string)target.GetValue(BoundPasswordProperty);
+            return (string)cible.GetValue(MotDePasseLieProperty);
         }
 
-        public static void SetBoundPassword(DependencyObject target, string value)
+        public static void SetMotDePasseLie(DependencyObject cible, string valeur)
         {
-            target.SetValue(BoundPasswordProperty, value);
+            cible.SetValue(MotDePasseLieProperty, valeur);
         }
 
-        private static void OnBoundPasswordChanged(DependencyObject target, DependencyPropertyChangedEventArgs e)
+        private static void OnMotDePasseLieChanged(DependencyObject cible, DependencyPropertyChangedEventArgs e)
         {
-            if (target is not PasswordBox passwordBox) return;
-
-            passwordBox.PasswordChanged -= OnPasswordChanged;
-
-            string newPassword = (string?)e.NewValue ?? string.Empty;
-            if (passwordBox.Password != newPassword)
+            if (cible is not PasswordBox boiteMotDePasse)
             {
-                passwordBox.Password = newPassword;
+                return;
             }
 
-            passwordBox.PasswordChanged += OnPasswordChanged;
+            boiteMotDePasse.PasswordChanged -= OnMotDePasseChanged;
+
+            string nouveauMotDePasse = (string?)e.NewValue ?? string.Empty;
+
+            if (boiteMotDePasse.Password != nouveauMotDePasse)
+            {
+                boiteMotDePasse.Password = nouveauMotDePasse;
+            }
+
+            boiteMotDePasse.PasswordChanged += OnMotDePasseChanged;
         }
 
-        private static void OnPasswordChanged(object sender, RoutedEventArgs e)
+        private static void OnMotDePasseChanged(object sender, RoutedEventArgs e)
         {
-            var passwordBox = (PasswordBox)sender;
-            SetBoundPassword(passwordBox, passwordBox.Password);
+            if (sender is not PasswordBox boiteMotDePasse)
+            {
+                return;
+            }
+
+            SetMotDePasseLie(boiteMotDePasse, boiteMotDePasse.Password);
         }
     }
 }

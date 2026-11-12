@@ -11,7 +11,7 @@ namespace Taxiturne.Utils.Services
     public class NavigationService : BaseViewModel, INavigationService
     {
         private BaseViewModel _currentView;
-        private Func<Type, BaseViewModel> _viewModelFactory;
+        private readonly Func<Type, BaseViewModel> _viewModelFactory;
 
         public BaseViewModel CurrentView
         {

@@ -38,7 +38,7 @@ namespace Taxiturne
             services.AddSingleton<IChauffeurDAL, ChauffeurDAL>();
             services.AddSingleton<INavigationService, NavigationService>();
             services.AddSingleton<ISessionUtilisateurService, SessionUtilisateurService>();
-            services.AddSingleton<MainViewModel>();
+            services.AddSingleton<IAffectationService, AffectationService>();
             services.AddSingleton<Func<Type, BaseViewModel>>(serviceProvider =>
             {
                 BaseViewModel ViewModelFactory(Type viewModelType)

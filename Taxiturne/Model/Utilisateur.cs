@@ -1,14 +1,17 @@
-public class Utilisateur
+namespace Taxiturne.Model
 {
-    public int Id { get; set; }
+    public class Utilisateur
+    {
+        public int Id { get; set; }
 
-    public string Prenom { get; set; }
+        public string Prenom { get; set; } = string.Empty;
 
-    public string Nom { get; set; }
+        public string Nom { get; set; } = string.Empty;
 
-    public string NomUtilisateur { get; set; }
+        public string NomUtilisateur { get; set; } = string.Empty;
 
-    public string MotDePasse { get; set; }
+        public string MotDePasse { get; set; } = string.Empty;
 
-    public string Role { get; set; } // "Administrateur" ou "Repartiteur"
+        public string Role { get; set; } = string.Empty; // "Administrateur" ou "Repartiteur"
+    }
 }

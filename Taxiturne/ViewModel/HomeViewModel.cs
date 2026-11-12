@@ -1,55 +1,50 @@
-﻿using Taxiturne.Model.Interfaces;
+﻿using System.Windows.Input;
+using Taxiturne.Model;
+using Taxiturne.Model.Interfaces;
 using Taxiturne.Utils;
 using Taxiturne.Utils.Commands;
 using Taxiturne.Utils.Services.Interfaces;
-using Taxiturne.Utils.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace Taxiturne.ViewModel
 {
     public class HomeViewModel : BaseViewModel
     {
-        private readonly IUtilisateurDAL _userDAL;
+        private readonly IUtilisateurDAL _utilisateurDAL;
         private readonly INavigationService _navigationService;
-        private readonly ISessionUtilisateurService _userSessionService;
+        private readonly ISessionUtilisateurService _sessionUtilisateurService;
 
-        public Utilisateur? ConnectedUser
+        public Utilisateur UtilisateurConnecte
         {
-            get => _userSessionService.UtilisateurConnecte;
+            get => _sessionUtilisateurService.UtilisateurConnecte;
         }
 
-        public string WelcomeMessage
+        public string MessageDeBienvenue
         {
-            get => ConnectedUser == null ? "Bienvenue chère personne inconnue!" : $"Bienvenue {ConnectedUser.Prenom} ({ConnectedUser.Role})!";
+            get => UtilisateurConnecte == null ? "Bienvenue chère personne inconnue!" : $"Bienvenue {UtilisateurConnecte.Prenom} ({UtilisateurConnecte.Role})!";
         }
 
-        public HomeViewModel(IUtilisateurDAL userDAL, INavigationService navigationService, ISessionUtilisateurService userSessionService)
+        public HomeViewModel(IUtilisateurDAL utilisateurDAL, INavigationService navigationService, ISessionUtilisateurService sessionUtilisateurService)
         {
-            _userDAL = userDAL;
+            _utilisateurDAL = utilisateurDAL;
             _navigationService = navigationService;
-            _userSessionService = userSessionService;
-            LogoutCommand = new RelayCommand(Logout, CanLogout);
+            _sessionUtilisateurService = sessionUtilisateurService;
+            DeconnexionCommand = new RelayCommand(Deconnecter, PeutSeDeconnecter);
         }
 
         // Commande pour la déconnexion
-        public ICommand LogoutCommand { get; set; }
+        public ICommand DeconnexionCommand { get; set; }
 
         // Méthode pour gérer la déconnexion de l'utilisateur
-        private void Logout()
+        private void Deconnecter()
         {
-            _userSessionService.UtilisateurConnecte = null;
+            _sessionUtilisateurService.UtilisateurConnecte = null;
             _navigationService.NavigateTo<ConnexionViewModel>();
         }
 
         // Vérifie si la commande de déconnexion peut être exécutée
-        private bool CanLogout()
+        private bool PeutSeDeconnecter()
         {
-            return _userSessionService.EstUtilisateurConnecte;
+            return _sessionUtilisateurService.EstUtilisateurConnecte;
         }
     }
 }

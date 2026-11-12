@@ -1,4 +1,5 @@
 ﻿using System.Windows.Input;
+using Taxiturne.Model;
 using Taxiturne.Model.Interfaces;
 using Taxiturne.Utils;
 using Taxiturne.Utils.Commands;

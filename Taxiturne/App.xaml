@@ -12,7 +12,7 @@
                 <view:HomeView/>
             </DataTemplate>
             <DataTemplate DataType="{x:Type viewModel:ConnexionViewModel}">
-                <view:ConnectionView/>
+                <view:ConnexionView/>
             </DataTemplate>
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         </ResourceDictionary>

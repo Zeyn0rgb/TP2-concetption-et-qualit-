@@ -5,20 +5,20 @@ using Taxiturne.ViewModel;
 
 namespace Taxiturne.Tests
 {
-    public class ConnectUserViewModelTests
+    public class ConnexionUtilisateurViewModelTests
     {
-        private const string UsernameValide = "hsarrazin";
-        private const string PasswordValide = "password123";
+        private const string NomUtilisateurValide = "hsarrazin";
+        private const string MotDePasseValide = "password123";
 
-        private readonly Mock<IUtilisateurDAL> _userDAL = new Mock<IUtilisateurDAL>();
+        private readonly Mock<IUtilisateurDAL> _utilisateurDAL = new Mock<IUtilisateurDAL>();
         private readonly Mock<INavigationService> _navigationService = new Mock<INavigationService>();
-        private readonly Mock<ISessionUtilisateurService> _userSessionService = new Mock<ISessionUtilisateurService>();
+        private readonly Mock<ISessionUtilisateurService> _sessionUtilisateurService = new Mock<ISessionUtilisateurService>();
         private readonly ConnexionViewModel _viewModel;
 
-        public ConnectUserViewModelTests()
+        public ConnexionUtilisateurViewModelTests()
         {
             _viewModel = new ConnexionViewModel(
-                _userDAL.Object, _navigationService.Object, _userSessionService.Object);
+                _utilisateurDAL.Object, _navigationService.Object, _sessionUtilisateurService.Object);
         }
 
         [Fact]
@@ -34,8 +34,8 @@ namespace Taxiturne.Tests
         }
 
         [Theory]
-        [InlineData("", PasswordValide)]
-        [InlineData(UsernameValide, "")]
+        [InlineData("", MotDePasseValide)]
+        [InlineData(NomUtilisateurValide, "")]
         public void CanExecute_ChampRequisManquant_EstFaux(string username, string password)
         {
             //arrange
@@ -56,7 +56,7 @@ namespace Taxiturne.Tests
         {
             //arrange
             _viewModel.NomUtilisateur = username;
-            _viewModel.MotDePasse = PasswordValide;
+            _viewModel.MotDePasse = MotDePasseValide;
 
             //act
             bool peutSeConnecter = _viewModel.SeConnecterCommand.CanExecute(null);
@@ -70,15 +70,15 @@ namespace Taxiturne.Tests
         {
             //arrange
             Utilisateur utilisateur = new Utilisateur();
-            _userDAL.Setup(d => d.TrouverParNomUtilisateurEtMotDePasse(UsernameValide, PasswordValide))
+            _utilisateurDAL.Setup(d => d.TrouverParNomUtilisateurEtMotDePasse(NomUtilisateurValide, MotDePasseValide))
                     .Returns(utilisateur);
-            SaisirIdentifiants(UsernameValide, PasswordValide);
+            SaisirIdentifiants(NomUtilisateurValide, MotDePasseValide);
 
             //act
             _viewModel.SeConnecterCommand.Execute(null);
 
             //assert
-            _userSessionService.VerifySet(s => s.UtilisateurConnecte = utilisateur, Times.Once);
+            _sessionUtilisateurService.VerifySet(s => s.UtilisateurConnecte = utilisateur, Times.Once);
             _navigationService.Verify(n => n.NavigateTo<HomeViewModel>(), Times.Once);
         }
 
@@ -87,14 +87,14 @@ namespace Taxiturne.Tests
         {
             //arrange
             ConfigurerIdentifiantsInconnus();
-            SaisirIdentifiants(UsernameValide, "mauvais");
+            SaisirIdentifiants(NomUtilisateurValide, "mauvais");
 
             //act
             _viewModel.SeConnecterCommand.Execute(null);
 
             //assert
             Assert.True(_viewModel.HasErrors);
-            _userSessionService.VerifySet(s => s.UtilisateurConnecte = It.IsAny<Utilisateur>(), Times.Never);
+            _sessionUtilisateurService.VerifySet(s => s.UtilisateurConnecte = It.IsAny<Utilisateur>(), Times.Never);
             _navigationService.Verify(n => n.NavigateTo<HomeViewModel>(), Times.Never);
         }
 
@@ -103,7 +103,7 @@ namespace Taxiturne.Tests
         {
             //arrange
             ConfigurerIdentifiantsInconnus();
-            SaisirIdentifiants(UsernameValide, "mauvais");
+            SaisirIdentifiants(NomUtilisateurValide, "mauvais");
             _viewModel.SeConnecterCommand.Execute(null);
 
             //act
@@ -121,7 +121,7 @@ namespace Taxiturne.Tests
 
         private void ConfigurerIdentifiantsInconnus()
         {
-            _userDAL.Setup(d => d.TrouverParNomUtilisateurEtMotDePasse(It.IsAny<string>(), It.IsAny<string>()))
+            _utilisateurDAL.Setup(d => d.TrouverParNomUtilisateurEtMotDePasse(It.IsAny<string>(), It.IsAny<string>()))
                     .Returns((Utilisateur?)null);
         }
     }

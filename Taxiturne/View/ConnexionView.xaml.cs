@@ -16,11 +16,11 @@ using System.Windows.Shapes;
 namespace Taxiturne.View
 {
     /// <summary>
-    /// Logique d'interaction pour ConnectView.xaml
+    /// Logique d'interaction pour ConnexionView.xaml
     /// </summary>
-    public partial class ConnectionView : UserControl
+    public partial class ConnexionView : UserControl
     {
-        public ConnectionView()
+        public ConnexionView()
         {
             InitializeComponent();
         }

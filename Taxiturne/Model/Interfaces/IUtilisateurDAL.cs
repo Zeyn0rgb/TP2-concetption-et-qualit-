@@ -8,6 +8,6 @@ namespace Taxiturne.Model.Interfaces
 {
     public interface IUtilisateurDAL
     {
-        Utilisateur? TrouverParNomUtilisateurEtMotDePasse(string utilisateur, string motDePasse);
+        Utilisateur? TrouverParNomUtilisateurEtMotDePasse(string nomUtilisateur, string motDePasse);
     }
 }

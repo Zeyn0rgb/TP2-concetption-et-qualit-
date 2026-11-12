@@ -11,7 +11,7 @@ namespace Taxiturne.Utils
                 typeof(string),
                 typeof(PasswordBoxBinding),
                 new FrameworkPropertyMetadata(
-                    string.Empty,
+                    null,
                     FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
                     OnMotDePasseLieChanged));
 

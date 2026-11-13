@@ -10,7 +10,6 @@ namespace Taxiturne.ViewModel
     public class ConnexionViewModel : BaseViewModel
     {
         private const string CleErreurIdentifiants = "Identifiants";
-        private const int LongueurMinimaleNomUtilisateur = 2;
 
         private readonly IUtilisateurDAL _utilisateurDAL;
         private readonly INavigationService _navigationService;
@@ -28,7 +27,8 @@ namespace Taxiturne.ViewModel
                 {
                     _nomUtilisateur = value;
                     OnPropertyChanged(nameof(NomUtilisateur));
-                    ValiderNomUtilisateur();
+                    ViderToutesLesErreurs();
+
                 }
             }
         }
@@ -42,7 +42,8 @@ namespace Taxiturne.ViewModel
                 {
                     _motDePasse = value;
                     OnPropertyChanged(nameof(MotDePasse));
-                    ValiderMotDePasse();
+                    ViderToutesLesErreurs();
+
                 }
             }
         }
@@ -52,58 +53,54 @@ namespace Taxiturne.ViewModel
             _utilisateurDAL = utilisateurDAL;
             _navigationService = navigationService;
             _sessionUtilisateurService = sessionUtilisateurService;
-            SeConnecterCommand = new RelayCommand(SeConnecter, PeutSeConnecter);
+            SeConnecterCommand = new RelayCommand(SeConnecter);
         }
 
         public ICommand SeConnecterCommand { get; }
 
+
         private void SeConnecter()
         {
+            ViderToutesLesErreurs();
+
+            if (!ChampsSontRemplis())
+            {
+                return;
+            }
+
             Utilisateur? utilisateur = _utilisateurDAL.TrouverParNomUtilisateurEtMotDePasse(NomUtilisateur, MotDePasse);
-            if (utilisateur != null)
+
+            if (utilisateur == null)
             {
-                _sessionUtilisateurService.UtilisateurConnecte = utilisateur;
-                _navigationService.NavigateTo<HomeViewModel>();
+                AddError(CleErreurIdentifiants, "Nom d'utilisateur ou mot de passe invalide.");
+                return;
             }
-            else
+
+            _sessionUtilisateurService.UtilisateurConnecte = utilisateur;
+            _navigationService.NavigateTo<AffectationViewModel>();
+        }
+
+        private bool ChampsSontRemplis()
+        {
+            ValiderChampRequis(nameof(NomUtilisateur), NomUtilisateur, "Le nom d'utilisateur est manquant.");
+            ValiderChampRequis(nameof(MotDePasse), MotDePasse, "Le mot de passe est manquant.");
+
+            return NomUtilisateur.NEstPasVide() && MotDePasse.NEstPasVide();
+        }
+
+        private void ValiderChampRequis(string cleErreur, string valeur, string message)
+        {
+            if (valeur.EstVide())
             {
-                AddError(CleErreurIdentifiants, "Utilisateur ou mot de passe invalide.");
+                AddError(cleErreur, message);
             }
         }
 
-        private bool PeutSeConnecter()
+        private void ViderToutesLesErreurs()
         {
-            bool tousLesChampsSontRemplis = NomUtilisateur.NEstPasVide() && MotDePasse.NEstPasVide();
-            return !HasErrors && tousLesChampsSontRemplis;
-        }
-
-        private void ValiderNomUtilisateur()
-        {
-            ClearErrors(CleErreurIdentifiants);
             ClearErrors(nameof(NomUtilisateur));
-
-            if (NomUtilisateur.EstVide())
-            {
-                AddError(nameof(NomUtilisateur), "Le nom d'utilisateur est requis.");
-            }
-            else if (NomUtilisateur.Length < LongueurMinimaleNomUtilisateur)
-            {
-                AddError(nameof(NomUtilisateur),
-                    $"Le nom d'utilisateur doit contenir au moins {LongueurMinimaleNomUtilisateur} caractères.");
-            }
-        }
-
-        private void ValiderMotDePasse()
-        {
-            ClearErrors(CleErreurIdentifiants);
             ClearErrors(nameof(MotDePasse));
-
-            if (MotDePasse.EstVide())
-            {
-                AddError(nameof(MotDePasse), "Le mot de passe est requis.");
-            }
+            ClearErrors(CleErreurIdentifiants);
         }
-
-
     }
 }

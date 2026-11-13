@@ -103,5 +103,7 @@ namespace Taxiturne.ViewModel
                 AddError(nameof(MotDePasse), "Le mot de passe est requis.");
             }
         }
+
+
     }
 }

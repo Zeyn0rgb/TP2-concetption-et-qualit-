@@ -32,6 +32,7 @@ namespace Taxiturne
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<HomeViewModel>();
             services.AddTransient<ConnexionViewModel>(); //transient vide Username et Password
+            services.AddTransient<AffectationViewModel>();
 
             services.AddSingleton<IUtilisateurDAL, UtilisateurDAL>();
             services.AddSingleton<ICourseDAL, CourseDAL>();

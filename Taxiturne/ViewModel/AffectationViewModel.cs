@@ -76,6 +76,9 @@ namespace Taxiturne.ViewModel
 
                 if (resultat.AffectationReussie)
                 {
+                    CourseSelectionnee = null;
+                    ChauffeurSelectionne = null;
+
                     ChargerListes();
                 }
                 else
@@ -92,17 +95,6 @@ namespace Taxiturne.ViewModel
         {
             ClearErrors(CleErreurAffectation);
 
-            if (CourseSelectionnee is null)
-            {
-                AddError(CleErreurAffectation, "Veuillez sélectionner une course.");
-            }
-
-            if (ChauffeurSelectionne is null)
-            {
-                AddError(CleErreurAffectation, "Veuillez sélectionner un chauffeur.");
-            }
-
-            OnPropertyChanged(nameof(ErrorMessages));
         }
 
         private void ChargerListes()

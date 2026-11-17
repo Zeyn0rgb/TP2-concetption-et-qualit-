@@ -50,8 +50,20 @@
                                     <TextBlock Text="{Binding Path=NombreBagages,
                                         StringFormat=Bagages : {0}}" />
 
+                                    <TextBlock Text="{Binding Path=CategorieDemandee.Nom,
+                                        StringFormat=Catégorie demandée : {0}}" />
+
                                     <TextBlock Text="{Binding Path=AdresseDestination,
                                         StringFormat=Destination : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=FauteuilRoulant,
+                                        StringFormat=Rampe nécessaire : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=AnimalABord,
+                                        StringFormat=Animal à bord : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=SiegeEnfantRequis,
+                                        StringFormat=Siège enfant requis : {0}}" />
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -73,14 +85,49 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="5">
-                                    <TextBlock Text="{Binding Path=Prenom}" />
-                                    <TextBlock Text="{Binding Path=Nom}" />
+                                    <TextBlock FontWeight="Bold">
+                                        <Run Text="{Binding Path=Prenom}" />
+                                        <Run Text=" " />
+                                        <Run Text="{Binding Path=Nom}" />
+                                    </TextBlock>
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.Nom,
+                                        StringFormat=Catégorie : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.PassagersMax,
+                                        StringFormat=Passagers maximum : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.BagagesMax,
+                                        StringFormat=Bagages maximum : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.PossedeRampe,
+                                        StringFormat=Rampe : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.AccepteAnimaux,
+                                        StringFormat=Animaux acceptés : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.PossedeSiegeEnfant,
+                                        StringFormat=Siège enfant : {0}}" />
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </StackPanel>
             </Grid>
+
+            <!-- Bouton d'affectation -->
+            <Button Content="Affecter la course"
+                    Command="{Binding Path=AffecterCommand}"
+                    Width="180"
+                    Height="35"
+                    Margin="10" />
+
+            <!-- Messages d'erreur -->
+            <TextBlock Text="{Binding Path=ErrorMessages}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="10" />
+            
         </StackPanel>
     </Grid>
 </UserControl>

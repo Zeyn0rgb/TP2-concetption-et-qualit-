@@ -19,6 +19,20 @@ namespace Taxiturne.Utils.Services
         {
             ResultatAffectation resultat = new ResultatAffectation();
 
+            VerifierEtats(course, chauffeur, resultat);
+            VerifierCapacite(course, chauffeur.Vehicule, resultat);
+            VerifierExigences(course, chauffeur.Vehicule, resultat);
+
+            if (resultat.AffectationReussie)
+            {
+                Enregistrer(course, chauffeur);
+            }
+
+            return resultat;
+        }
+
+        private static void VerifierEtats(Course course, Chauffeur chauffeur, ResultatAffectation resultat)
+        {
             if (course.Statut != StatutCourse.Demandee)
             {
                 resultat.MessagesErreur.Add("La course n'est pas en attente d'affectation.");
@@ -28,43 +42,52 @@ namespace Taxiturne.Utils.Services
             {
                 resultat.MessagesErreur.Add("Le chauffeur n'est pas disponible.");
             }
+        }
 
-            if (chauffeur.Vehicule.CategorieId != course.CategorieDemandeeId)
+        private static void VerifierCapacite(Course course, Vehicule vehicule, ResultatAffectation resultat)
+        {
+            if (vehicule.CategorieId != course.CategorieDemandeeId)
             {
                 resultat.MessagesErreur.Add("La catégorie du véhicule ne correspond pas à celle demandée.");
             }
 
-            if (chauffeur.Vehicule.Categorie.PassagersMax < course.NombrePassagers)
+            if (vehicule.Categorie.PassagersMax < course.NombrePassagers)
             {
                 resultat.MessagesErreur.Add("Le véhicule ne peut pas accueillir autant de passagers.");
             }
 
-            if (chauffeur.Vehicule.Categorie.BagagesMax < course.NombreBagages)
+            if (vehicule.Categorie.BagagesMax < course.NombreBagages)
             {
                 resultat.MessagesErreur.Add("Le véhicule ne peut pas transporter autant de bagages.");
             }
+        }
 
-            if (course.FauteuilRoulant && !chauffeur.Vehicule.Categorie.PossedeRampe)
+        private static void VerifierExigences(Course course, Vehicule vehicule, ResultatAffectation resultat)
+        {
+            if (course.FauteuilRoulant && !vehicule.Categorie.PossedeRampe)
             {
                 resultat.MessagesErreur.Add("Le véhicule ne possède pas de rampe d'accès.");
             }
 
-            if (course.AnimalABord && !chauffeur.Vehicule.AccepteAnimaux)
+            if (course.AnimalABord && !vehicule.AccepteAnimaux)
             {
                 resultat.MessagesErreur.Add("Le véhicule n'accepte pas les animaux.");
             }
 
-            if (course.SiegeEnfantRequis && !chauffeur.Vehicule.PossedeSiegeEnfant)
+            if (course.SiegeEnfantRequis && !vehicule.PossedeSiegeEnfant)
             {
                 resultat.MessagesErreur.Add("Le véhicule ne possède pas de siège enfant.");
             }
+        }
 
-            if (!resultat.AffectationReussie)
-            {
-                return resultat;
-            }
+        private void Enregistrer(Course course, Chauffeur chauffeur)
+        {
+            course.Statut = StatutCourse.Affectee;
+            course.ChauffeurId = chauffeur.Id;
+            chauffeur.EstDisponible = false;
 
-            return resultat; // temporaire
+            _courseDAL.MettreAJour(course);
+            _chauffeurDAL.MettreAJour(chauffeur);
         }
     }
 }

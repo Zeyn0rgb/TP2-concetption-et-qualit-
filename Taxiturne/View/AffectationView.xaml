@@ -57,12 +57,15 @@
                                         StringFormat=Destination : {0}}" />
 
                                     <TextBlock Text="{Binding Path=FauteuilRoulant,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
                                         StringFormat=Rampe nécessaire : {0}}" />
 
                                     <TextBlock Text="{Binding Path=AnimalABord,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
                                         StringFormat=Animal à bord : {0}}" />
 
                                     <TextBlock Text="{Binding Path=SiegeEnfantRequis,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
                                         StringFormat=Siège enfant requis : {0}}" />
                                 </StackPanel>
                             </DataTemplate>
@@ -101,12 +104,15 @@
                                         StringFormat=Bagages maximum : {0}}" />
 
                                     <TextBlock Text="{Binding Path=Vehicule.Categorie.PossedeRampe,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
                                         StringFormat=Rampe : {0}}" />
 
                                     <TextBlock Text="{Binding Path=Vehicule.AccepteAnimaux,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
                                         StringFormat=Animaux acceptés : {0}}" />
 
                                     <TextBlock Text="{Binding Path=Vehicule.PossedeSiegeEnfant,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
                                         StringFormat=Siège enfant : {0}}" />
                                 </StackPanel>
                             </DataTemplate>
@@ -115,19 +121,29 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Bouton d'affectation -->
-            <Button Content="Affecter la course"
-                    Command="{Binding Path=AffecterCommand}"
-                    Width="180"
-                    Height="35"
-                    Margin="10" />
+            <!-- Bouton et messages -->
+            <StackPanel HorizontalAlignment="Center">
+                <Button Content="Affecter la course"
+                        Command="{Binding Path=AffecterCommand}"
+                        Width="180"
+                        Height="35"
+                        Margin="10" />
 
-            <!-- Messages d'erreur -->
-            <TextBlock Text="{Binding Path=ErrorMessages}"
-                       Foreground="Red"
-                       TextWrapping="Wrap"
-                       Margin="10" />
-            
+                <!-- Message de succès -->
+                <TextBlock Text="{Binding Path=MessageSucces}"
+                           Foreground="Green"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="10,2,10,0" />
+
+                <!-- Messages d'erreur -->
+                <TextBlock Text="{Binding Path=ErrorMessages}"
+                           Foreground="Red"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="10,2,10,0" />
+            </StackPanel>
+
         </StackPanel>
     </Grid>
 </UserControl>

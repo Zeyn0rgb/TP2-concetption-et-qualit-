@@ -18,6 +18,7 @@
                 <view:AffectationView />
             </DataTemplate>
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:BooleanToOuiNonConverter x:Key="BooleanToOuiNonConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

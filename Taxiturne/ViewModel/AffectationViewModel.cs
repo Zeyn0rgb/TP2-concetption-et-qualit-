@@ -16,11 +16,23 @@ namespace Taxiturne.ViewModel
         private readonly IChauffeurDAL _chauffeurDAL;
         private readonly IAffectationService _affectationService;
 
+        private string _messageSucces = string.Empty;
+
         private Course? _courseSelectionnee;
         private Chauffeur? _chauffeurSelectionne;
 
         public ObservableCollection<Course> CoursesDemandees { get; } = [];
         public ObservableCollection<Chauffeur> ChauffeursDisponibles { get; } = [];
+
+        public string MessageSucces
+        {
+            get => _messageSucces;
+            set
+            {
+                _messageSucces = value;
+                OnPropertyChanged(nameof(MessageSucces));
+            }
+        }
 
         public Course? CourseSelectionnee
         {
@@ -28,6 +40,12 @@ namespace Taxiturne.ViewModel
             set
             {
                 _courseSelectionnee = value;
+
+                if (value is not null)
+                {
+                    MessageSucces = string.Empty;
+                }
+
                 ValiderPropriete();
                 OnPropertyChanged(nameof(CourseSelectionnee));
             }
@@ -39,6 +57,12 @@ namespace Taxiturne.ViewModel
             set
             {
                 _chauffeurSelectionne = value;
+
+                if (value is not null)
+                {
+                    MessageSucces = string.Empty;
+                }
+
                 ValiderPropriete();
                 OnPropertyChanged(nameof(ChauffeurSelectionne));
             }
@@ -68,6 +92,8 @@ namespace Taxiturne.ViewModel
 
         private void Affecter()
         {
+            MessageSucces = string.Empty;
+
             if (CourseSelectionnee is not null && ChauffeurSelectionne is not null)
             {
                 ResultatAffectation resultat = _affectationService.AffecterCourse(
@@ -76,6 +102,8 @@ namespace Taxiturne.ViewModel
 
                 if (resultat.AffectationReussie)
                 {
+                    MessageSucces = "La course a été affectée avec succès !";
+
                     CourseSelectionnee = null;
                     ChauffeurSelectionne = null;
 
@@ -94,7 +122,6 @@ namespace Taxiturne.ViewModel
         private void ValiderPropriete()
         {
             ClearErrors(CleErreurAffectation);
-
         }
 
         private void ChargerListes()

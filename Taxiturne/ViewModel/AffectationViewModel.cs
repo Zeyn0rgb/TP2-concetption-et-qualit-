@@ -28,7 +28,7 @@ namespace Taxiturne.ViewModel
             set
             {
                 _courseSelectionnee = value;
-                ValiderPropriete(nameof(CourseSelectionnee));
+                ValiderPropriete();
                 OnPropertyChanged(nameof(CourseSelectionnee));
             }
         }
@@ -39,7 +39,7 @@ namespace Taxiturne.ViewModel
             set
             {
                 _chauffeurSelectionne = value;
-                ValiderPropriete(nameof(ChauffeurSelectionne));
+                ValiderPropriete();
                 OnPropertyChanged(nameof(ChauffeurSelectionne));
             }
         }
@@ -62,33 +62,44 @@ namespace Taxiturne.ViewModel
 
         private bool PeutAffecter()
         {
-            throw new NotImplementedException();
+            return CourseSelectionnee is not null
+                && ChauffeurSelectionne is not null;
         }
 
         private void Affecter()
         {
-            throw new NotImplementedException();
+            if (CourseSelectionnee is not null && ChauffeurSelectionne is not null)
+            {
+                ResultatAffectation resultat = _affectationService.AffecterCourse(
+                    CourseSelectionnee,
+                    ChauffeurSelectionne);
+
+                if (resultat.AffectationReussie)
+                {
+                    ChargerListes();
+                }
+                else
+                {
+                    foreach (string message in resultat.MessagesErreur)
+                    {
+                        AddError(CleErreurAffectation, message);
+                    }
+                }
+            }
         }
 
-        private void ValiderPropriete(string nomPropriete)
+        private void ValiderPropriete()
         {
             ClearErrors(CleErreurAffectation);
 
-            switch (nomPropriete)
+            if (CourseSelectionnee is null)
             {
-                case nameof(CourseSelectionnee):
-                    if (CourseSelectionnee is null)
-                    {
-                        AddError(CleErreurAffectation, "Veuillez sélectionner une course.");
-                    }
-                    break;
+                AddError(CleErreurAffectation, "Veuillez sélectionner une course.");
+            }
 
-                case nameof(ChauffeurSelectionne):
-                    if (ChauffeurSelectionne is null)
-                    {
-                        AddError(CleErreurAffectation, "Veuillez sélectionner un chauffeur.");
-                    }
-                    break;
+            if (ChauffeurSelectionne is null)
+            {
+                AddError(CleErreurAffectation, "Veuillez sélectionner un chauffeur.");
             }
 
             OnPropertyChanged(nameof(ErrorMessages));
@@ -96,7 +107,19 @@ namespace Taxiturne.ViewModel
 
         private void ChargerListes()
         {
-            throw new NotImplementedException();
+            CoursesDemandees.Clear();
+
+            foreach (Course course in _courseDAL.ObtenirCoursesDemandees())
+            {
+                CoursesDemandees.Add(course);
+            }
+
+            ChauffeursDisponibles.Clear();
+
+            foreach (Chauffeur chauffeur in _chauffeurDAL.ObtenirChauffeursDisponibles())
+            {
+                ChauffeursDisponibles.Add(chauffeur);
+            }
         }
     }
 }

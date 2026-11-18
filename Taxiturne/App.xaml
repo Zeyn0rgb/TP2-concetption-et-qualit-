@@ -14,7 +14,11 @@
             <DataTemplate DataType="{x:Type viewModel:ConnexionViewModel}">
                 <view:ConnexionView/>
             </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModel:AffectationViewModel}">
+                <view:AffectationView />
+            </DataTemplate>
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:BooleanToOuiNonConverter x:Key="BooleanToOuiNonConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

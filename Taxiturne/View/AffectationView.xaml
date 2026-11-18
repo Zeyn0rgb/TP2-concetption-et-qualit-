@@ -1,12 +1,149 @@
 ﻿<UserControl x:Class="Taxiturne.View.AffectationView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Taxiturne.View"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+
     <Grid>
-        <TextBox>Bienvenue dans l'Affectation</TextBox>
+        <StackPanel>
+            <TextBlock Text="Gestion des affectations"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Margin="10" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Courses demandées -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Courses demandées"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="10" />
+
+                    <ListBox Margin="10"
+                             Height="300"
+                             ItemsSource="{Binding Path=CoursesDemandees}"
+                             SelectedItem="{Binding Path=CourseSelectionnee}">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="5">
+                                    <TextBlock>
+                                        <Run Text="{Binding Path=Client.Prenom}" />
+                                        <Run Text=" " />
+                                        <Run Text="{Binding Path=Client.Nom}" />
+                                    </TextBlock>
+
+                                    <TextBlock Text="{Binding Path=DateHeurePriseEnCharge,
+                                        StringFormat=Prise en charge : {0:HH:mm}}" />
+
+                                    <TextBlock Text="{Binding Path=NombrePassagers,
+                                        StringFormat=Passagers : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=NombreBagages,
+                                        StringFormat=Bagages : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=CategorieDemandee.Nom,
+                                        StringFormat=Catégorie demandée : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=AdresseDestination,
+                                        StringFormat=Destination : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=FauteuilRoulant,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
+                                        StringFormat=Rampe nécessaire : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=AnimalABord,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
+                                        StringFormat=Animal à bord : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=SiegeEnfantRequis,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
+                                        StringFormat=Siège enfant requis : {0}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+
+                <!-- Chauffeurs disponibles -->
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Chauffeurs disponibles"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="10" />
+
+                    <ListBox Margin="10"
+                             Height="300"
+                             ItemsSource="{Binding Path=ChauffeursDisponibles}"
+                             SelectedItem="{Binding Path=ChauffeurSelectionne}">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="5">
+                                    <TextBlock FontWeight="Bold">
+                                        <Run Text="{Binding Path=Prenom}" />
+                                        <Run Text=" " />
+                                        <Run Text="{Binding Path=Nom}" />
+                                    </TextBlock>
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.Nom,
+                                        StringFormat=Catégorie : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.PassagersMax,
+                                        StringFormat=Passagers maximum : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.BagagesMax,
+                                        StringFormat=Bagages maximum : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.Categorie.PossedeRampe,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
+                                        StringFormat=Rampe : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.AccepteAnimaux,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
+                                        StringFormat=Animaux acceptés : {0}}" />
+
+                                    <TextBlock Text="{Binding Path=Vehicule.PossedeSiegeEnfant,
+                                        Converter={StaticResource BooleanToOuiNonConverter},
+                                        StringFormat=Siège enfant : {0}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Grid>
+
+            <!-- Bouton et messages -->
+            <StackPanel HorizontalAlignment="Center">
+                <Button Content="Affecter la course"
+                        Command="{Binding Path=AffecterCommand}"
+                        Width="180"
+                        Height="35"
+                        Margin="10" />
+
+                <!-- Message de succès -->
+                <TextBlock Text="{Binding Path=MessageSucces}"
+                           Foreground="Green"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="10,2,10,0" />
+
+                <!-- Messages d'erreur -->
+                <TextBlock Text="{Binding Path=ErrorMessages}"
+                           Foreground="Red"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="10,2,10,0" />
+            </StackPanel>
+
+        </StackPanel>
     </Grid>
 </UserControl>

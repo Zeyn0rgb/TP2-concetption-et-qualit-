@@ -1,12 +1,51 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Taxiturne.Model;
+using Taxiturne.Model.Interfaces;
+using Taxiturne.Utils.Services;
 
 namespace Taxiturne.Tests
 {
-    internal class AffectationServiceEnregistrementTests
+    public class AffectationServiceEnregistrementTests : AffectationServiceReglesTests
     {
+        [Fact]
+        public void AffecterCourse_Reussite_EnregistreLaCourse()
+        {
+            Affecter();
+
+            MockCourseDAL.Verify(dal => dal.MettreAJour(CourseAAffecter), Times.Once());
+        }
+
+
+
+        [Fact]
+        public void AffecterCourse_Reussite_EnregistreLeChauffeur()
+        {
+            Affecter();
+
+            MockChauffeurDAL.Verify(dal => dal.MettreAJour(ChauffeurChoisi), Times.Once());
+        }
+
+        [Fact]
+        public void AffecterCourse_Reussite_PasseLaCourseAAffectee()
+        {
+            Affecter();
+
+            Assert.Equal(StatutCourse.Affectee, CourseAAffecter.Statut);
+        }
+
+        [Fact]
+        public void AffecterCourse_Reussite_AssigneLeChauffeurALaCourse()
+        {
+            Affecter();
+
+            Assert.Equal(ChauffeurChoisi.Id, CourseAAffecter.ChauffeurId);
+        }
+
+        [Fact]
+        public void AffecterCourse_Reussite_RendLeChauffeurIndisponible()
+        {
+            Affecter();
+
+            Assert.False(ChauffeurChoisi.EstDisponible);
+        }
     }
 }

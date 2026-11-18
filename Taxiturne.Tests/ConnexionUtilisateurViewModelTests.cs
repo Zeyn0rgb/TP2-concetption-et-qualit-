@@ -40,7 +40,7 @@ namespace Taxiturne.Tests
         [Theory]
         [InlineData("", MotDePasseValide, MessageNomManquant)]
         [InlineData("   ", MotDePasseValide, MessageNomManquant)]
-        [InlineData(NomUtilisateurValide, "", MessageMotDePasseManquant))]
+        [InlineData(NomUtilisateurValide, "", MessageMotDePasseManquant)]
         [InlineData(NomUtilisateurValide, "   ", MessageMotDePasseManquant)]
 
         public void Execute_ChampRequisManquant_AfficheLeMessageDuChampManquant(string utilisateur, string motDePasse, string messageAttendu)

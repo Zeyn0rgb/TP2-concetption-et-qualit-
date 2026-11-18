@@ -9,6 +9,10 @@ namespace Taxiturne.Tests
     {
         private const string NomUtilisateurValide = "hsarrazin";
         private const string MotDePasseValide = "password123";
+        private const string MessageNomManquant = "Le nom d'utilisateur est manquant.";
+        private const string MessageMotDePasseManquant = "Le mot de passe est manquant.";
+        private const string MessageIdentifiantsInvalides = "Nom d'utilisateur ou mot de passe invalide.";
+
 
         private readonly Mock<IUtilisateurDAL> _utilisateurDAL = new Mock<IUtilisateurDAL>();
         private readonly Mock<INavigationService> _navigationService = new Mock<INavigationService>();
@@ -22,47 +26,66 @@ namespace Taxiturne.Tests
         }
 
         [Fact]
-        public void CanExecute_ChampsJamaisRemplis_EstFaux()
+        public void Execute_ChampsJamaisRemplis_AfficheUneErreur()
         {
             //arrange (le ViewModel est créé dans le constructeur, aucun champ n'est rempli)
 
             //act
-            bool peutSeConnecter = _viewModel.SeConnecterCommand.CanExecute(null);
+            _viewModel.SeConnecterCommand.Execute(null);
 
             //assert
-            Assert.False(peutSeConnecter);
+            Assert.True(_viewModel.HasErrors);
         }
 
         [Theory]
-        [InlineData("", MotDePasseValide)]
-        [InlineData(NomUtilisateurValide, "")]
-        public void CanExecute_ChampRequisManquant_EstFaux(string username, string password)
+        [InlineData("", MotDePasseValide, MessageNomManquant)]
+        [InlineData("   ", MotDePasseValide, MessageNomManquant)]
+        [InlineData(NomUtilisateurValide, "", MessageMotDePasseManquant))]
+        [InlineData(NomUtilisateurValide, "   ", MessageMotDePasseManquant)]
+
+        public void Execute_ChampRequisManquant_AfficheLeMessageDuChampManquant(string utilisateur, string motDePasse, string messageAttendu)
         {
-            //arrange
-            _viewModel.NomUtilisateur = username;
-            _viewModel.MotDePasse = password;
+            SaisirIdentifiants(utilisateur, motDePasse);
+
 
             //act
-            bool peutSeConnecter = _viewModel.SeConnecterCommand.CanExecute(null);
+            _viewModel.SeConnecterCommand.Execute(null);
 
             //assert
-            Assert.False(peutSeConnecter);
+            Assert.Contains(messageAttendu, _viewModel.ErrorMessages);
+
         }
 
-        [Theory]
-        [InlineData("a", false)]
-        [InlineData("ab", true)]
-        public void CanExecute_LongueurDuNomUtilisateur_RespecteLeMinimum(string username, bool attendu)
+
+        // Sûrement à supprimer, à voir avec le prof
+        //[Theory]
+        //[InlineData("a", false)]
+        //[InlineData("ab", true)]
+        //public void CanExecute_LongueurDuNomUtilisateur_RespecteLeMinimum(string username, bool attendu)
+        //{
+        //    //arrange
+        //    _viewModel.NomUtilisateur = username;
+        //    _viewModel.MotDePasse = MotDePasseValide;
+
+        //    //act
+        //    bool peutSeConnecter = _viewModel.SeConnecterCommand.CanExecute(null);
+
+        //    //assert
+        //    Assert.Equal(attendu, peutSeConnecter);
+        //}
+
+        [Fact]
+        public void Execute_ChampRequisManquant_NeCherchePasLUtilisateur()
         {
             //arrange
-            _viewModel.NomUtilisateur = username;
-            _viewModel.MotDePasse = MotDePasseValide;
+            SaisirIdentifiants(string.Empty, MotDePasseValide);
 
             //act
-            bool peutSeConnecter = _viewModel.SeConnecterCommand.CanExecute(null);
+            _viewModel.SeConnecterCommand.Execute(null);
 
             //assert
-            Assert.Equal(attendu, peutSeConnecter);
+            _utilisateurDAL.Verify(
+                d => d.TrouverParNomUtilisateurEtMotDePasse(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -79,7 +102,7 @@ namespace Taxiturne.Tests
 
             //assert
             _sessionUtilisateurService.VerifySet(s => s.UtilisateurConnecte = utilisateur, Times.Once);
-            _navigationService.Verify(n => n.NavigateTo<HomeViewModel>(), Times.Once);
+            _navigationService.Verify(n => n.NavigateTo<AffectationViewModel>(), Times.Once);
         }
 
         [Fact]
@@ -95,11 +118,11 @@ namespace Taxiturne.Tests
             //assert
             Assert.True(_viewModel.HasErrors);
             _sessionUtilisateurService.VerifySet(s => s.UtilisateurConnecte = It.IsAny<Utilisateur>(), Times.Never);
-            _navigationService.Verify(n => n.NavigateTo<HomeViewModel>(), Times.Never);
+            _navigationService.Verify(n => n.NavigateTo<AffectationViewModel>(), Times.Never);
         }
 
         [Fact]
-        public void CanExecute_ApresEchecEtCorrectionDuNomUtilisateur_EstVrai()
+        public void ModifierLeNomUtilisateur_ApresEchecEt_EffaceLesErreurs()
         {
             //arrange
             ConfigurerIdentifiantsInconnus();
@@ -110,13 +133,13 @@ namespace Taxiturne.Tests
             _viewModel.NomUtilisateur = "mtremblay";
 
             //assert
-            Assert.True(_viewModel.SeConnecterCommand.CanExecute(null));
+            Assert.False(_viewModel.HasErrors);
         }
 
-        private void SaisirIdentifiants(string username, string password)
+        private void SaisirIdentifiants(string utilisateur, string motDePasse)
         {
-            _viewModel.NomUtilisateur = username;
-            _viewModel.MotDePasse = password;
+            _viewModel.NomUtilisateur = utilisateur;
+            _viewModel.MotDePasse = motDePasse;
         }
 
         private void ConfigurerIdentifiantsInconnus()

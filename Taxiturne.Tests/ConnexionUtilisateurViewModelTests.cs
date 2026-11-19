@@ -57,23 +57,6 @@ namespace Taxiturne.Tests
         }
 
 
-        // Sûrement à supprimer, à voir avec le prof
-        //[Theory]
-        //[InlineData("a", false)]
-        //[InlineData("ab", true)]
-        //public void CanExecute_LongueurDuNomUtilisateur_RespecteLeMinimum(string username, bool attendu)
-        //{
-        //    //arrange
-        //    _viewModel.NomUtilisateur = username;
-        //    _viewModel.MotDePasse = MotDePasseValide;
-
-        //    //act
-        //    bool peutSeConnecter = _viewModel.SeConnecterCommand.CanExecute(null);
-
-        //    //assert
-        //    Assert.Equal(attendu, peutSeConnecter);
-        //}
-
         [Fact]
         public void Execute_ChampRequisManquant_NeCherchePasLUtilisateur()
         {

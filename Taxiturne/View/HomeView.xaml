@@ -12,6 +12,8 @@
                        FontSize="24" 
                        FontWeight="Bold" 
                        Margin="10"/>
+
         </StackPanel>
+        
     </Grid>
 </UserControl>

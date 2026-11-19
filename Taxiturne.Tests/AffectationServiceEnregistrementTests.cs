@@ -47,5 +47,41 @@ namespace Taxiturne.Tests
 
             Assert.False(ChauffeurChoisi.EstDisponible);
         }
+
+        [Fact]
+        public void AffecterCourse_Refus_NEnregistrePasLaCourse()
+        {
+            RendreLaCourseIncompatible();
+
+            Affecter();
+
+            MockCourseDAL.Verify(dal => dal.MettreAJour(It.IsAny<Course>()), Times.Never());
+        }
+
+        [Fact]
+        public void AffecterCourse_Refus_NEnregistrePasLeChauffeur()
+        {
+            RendreLaCourseIncompatible();
+
+            Affecter();
+
+            MockChauffeurDAL.Verify(dal => dal.MettreAJour(It.IsAny<Chauffeur>()), Times.Never());
+        }
+
+        [Fact]
+        public void AffecterCourse_Refus_LaisseLaCourseDemandee()
+        {
+            RendreLaCourseIncompatible();
+
+            Affecter();
+
+            Assert.Equal(StatutCourse.Demandee, CourseAAffecter.Statut);
+        }
+
+        private void RendreLaCourseIncompatible()
+        {
+            CourseAAffecter.AnimalABord = true;
+        }
     }
 }
+

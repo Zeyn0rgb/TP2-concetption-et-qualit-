@@ -11,7 +11,6 @@ namespace Taxiturne.Tests
         private const string MotDePasseValide = "password123";
         private const string MessageNomManquant = "Le nom d'utilisateur est manquant.";
         private const string MessageMotDePasseManquant = "Le mot de passe est manquant.";
-        private const string MessageIdentifiantsInvalides = "Nom d'utilisateur ou mot de passe invalide.";
 
 
         private readonly Mock<IUtilisateurDAL> _utilisateurDAL = new Mock<IUtilisateurDAL>();

@@ -1,7 +1,5 @@
 ﻿using Taxiturne.Model;
-using Taxiturne.Model.Interfaces;
-using Taxiturne.Utils.Services.Interfaces;
-using Taxiturne.ViewModel;
+
 
 namespace Taxiturne.Tests
 {

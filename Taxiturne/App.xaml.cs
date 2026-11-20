@@ -6,7 +6,6 @@ using Taxiturne.Model.Interfaces;
 using Taxiturne.Model.DAL;
 using Taxiturne.Utils.Services.Interfaces;
 using Taxiturne.Utils.Services;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System.IO;
 

@@ -40,4 +40,5 @@ public class ApplicationDbContext : DbContext
             DonneesDeDepart.Ajouter(this);
         }
     }
+    // bug commit
 }

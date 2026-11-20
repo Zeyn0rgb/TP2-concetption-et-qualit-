@@ -4,7 +4,7 @@ using Taxiturne.Utils.Services;
 
 namespace Taxiturne.Tests
 {
-    public class AffectationServiceEnregistrementTests : AffectationServiceReglesTests
+    public class AffectationServiceEnregistrementTests : AffectationServiceTestsBase
     {
         [Fact]
         public void AffecterCourse_Reussite_EnregistreLaCourse()

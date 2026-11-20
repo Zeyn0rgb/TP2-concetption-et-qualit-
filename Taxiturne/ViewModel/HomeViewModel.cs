@@ -29,6 +29,8 @@ namespace Taxiturne.ViewModel
             _navigationService = navigationService;
             _sessionUtilisateurService = sessionUtilisateurService;
             DeconnexionCommand = new RelayCommand(Deconnecter, PeutSeDeconnecter);
+            NaviguerVersAffectationCommand = new RelayCommand(NaviguerVersAffectation);
+
         }
 
         // Commande pour la déconnexion
@@ -45,6 +47,15 @@ namespace Taxiturne.ViewModel
         private bool PeutSeDeconnecter()
         {
             return _sessionUtilisateurService.EstUtilisateurConnecte;
+        }
+
+        public ICommand NaviguerVersAffectationCommand { get; }
+
+        // dans le constructeur
+
+        private void NaviguerVersAffectation()
+        {
+            _navigationService.NavigateTo<AffectationViewModel>();
         }
     }
 }

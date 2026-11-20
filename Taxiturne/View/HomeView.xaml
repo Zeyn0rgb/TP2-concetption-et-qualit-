@@ -12,6 +12,10 @@
                        FontSize="24" 
                        FontWeight="Bold" 
                        Margin="10"/>
+            <Button Content="Aller à l'affectation"
+        Command="{Binding NaviguerVersAffectationCommand}"
+        Width="200" Height="35" Margin="10"
+        HorizontalAlignment="Left"/>
 
         </StackPanel>
         

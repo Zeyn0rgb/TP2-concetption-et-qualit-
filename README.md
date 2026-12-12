@@ -1,4 +1,4 @@
-# TP2_14E_A26
+# 14E-TP3
 Taxiturne
 
 ## Membres de l'équipe
@@ -16,3 +16,6 @@ La base de données SQLite est créée automatiquement au premier lancement dans
 | hsarrazin   | password123   | Administrateur |
 | mtremblay   | password123   | Repartiteur    |
 
+
+## Fichiers du compteur
+Les fichiers CSV de simulation du compteur se trouvent dans le dossier `Simulations`.

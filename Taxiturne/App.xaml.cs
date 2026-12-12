@@ -16,7 +16,6 @@ namespace Taxiturne
         private readonly ServiceProvider _serviceProvider;
         public App()
         {
-            // Note à moi-même, mieux séparer en fonctions ici. 
             var builder = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory());
             IConfiguration configuration = builder.Build();
@@ -29,8 +28,7 @@ namespace Taxiturne
             });
 
             services.AddSingleton<MainViewModel>();
-            services.AddSingleton<HomeViewModel>();
-            services.AddTransient<ConnexionViewModel>(); //transient vide Username et Password
+            services.AddTransient<ConnexionViewModel>();
             services.AddTransient<AffectationViewModel>();
             services.AddTransient<HomeViewModel>();
 
